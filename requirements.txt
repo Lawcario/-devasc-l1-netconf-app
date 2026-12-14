@@ -1,0 +1,4 @@
+ncclient
+requests
+python-dotenv
+pytest
