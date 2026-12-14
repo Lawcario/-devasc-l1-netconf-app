@@ -1,3 +1,13 @@
+import warnings
+
+warnings.filterwarnings("ignore", message=".*Python 3.8.*")
+try:
+    from cryptography.utils import CryptographyDeprecationWarning
+
+    warnings.filterwarnings("ignore", category=CryptographyDeprecationWarning)
+except ImportError:
+    pass
+
 import ipaddress
 import os
 import re
@@ -188,4 +198,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nOperation cancelled by user.")
+        sys.exit(0)
