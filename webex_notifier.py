@@ -1,5 +1,6 @@
 import os
 from datetime import datetime, timezone
+from typing import Tuple
 import requests
 from dotenv import load_dotenv
 
@@ -14,7 +15,7 @@ def send_change_notification(
     before_state: dict,
     after_state: dict,
     verification_results: list,
-) -> tuple[bool, str]:
+) -> Tuple[bool, str]:
     """Post a formatted Markdown change summary to the WebEx SE Team room."""
     token = os.getenv("WEBEX_BOT_TOKEN")
     room_id = os.getenv("WEBEX_ROOM_ID")
